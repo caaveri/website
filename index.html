@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caaveri Wholesalers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --brand: #ff6b35;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --bg: #ffffff;
+        --soft: #f5f5f5;
+        --card: #ffffff;
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        --nav-h: 74px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      /* Header */
+      .header {
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 120;
+        border-bottom: 1px solid #eee;
+      }
+
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0;
+        min-height: var(--nav-h);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .logo-img {
+        height: 44px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .brand-name {
+        font-weight: 900;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-item {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 900;
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+
+      .nav-item:hover {
+        background: var(--soft);
+      }
+
+      .nav-item.active {
+        background: rgba(255, 107, 53, 0.12);
+        color: #b83e18;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* WhatsApp icon + tooltip (top) */
+      .whatsapp-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #25d366;
+        background: var(--soft);
+      }
+
+      .whatsapp-wrap svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .whatsapp-tooltip {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background: #111;
+        color: #fff;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-size: 13px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-6px);
+        transition: opacity 0.2s, transform 0.2s;
+      }
+
+      .whatsapp-wrap:hover .whatsapp-tooltip {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Basket */
+      .basket-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: var(--soft);
+        border: none;
+        cursor: pointer;
+      }
+
+      .basket-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .basket-badge {
+        position: absolute;
+        top: -7px;
+        right: -7px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 900;
+        border-radius: 999px;
+        padding: 3px 7px;
+        min-width: 22px;
+        text-align: center;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Nav buttons */
+      .nav-btn {
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--soft);
+        color: var(--text);
+        font-weight: 900;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .nav-btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .nav-btn:hover {
+        filter: brightness(0.98);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 48px 0;
+        background: linear-gradient(135deg, #0b1220 0%, #18233f 100%);
+        color: #fff;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .hero-text h1 {
+        font-size: 42px;
+        line-height: 1.1;
+        margin-bottom: 12px;
+      }
+
+      .hero-text p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 16px;
+        margin-bottom: 18px;
+        max-width: 560px;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 900;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+
+      .trust-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .trust-pill {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 8px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .hero-card-title {
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+
+      .hero-feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .mini-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 10px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .mini-card img {
+        width: 100%;
+        height: 110px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 12px;
+      }
+
+      .mini-card div {
+        font-size: 13px;
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* Sections */
+      .section {
+        padding: 52px 0;
+      }
+
+      .section-muted {
+        background: #f8fafc;
+      }
+
+      .section-head h2 {
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      /* Categories */
+      .category-title {
+        margin-top: 22px;
+        margin-bottom: 12px;
+        font-size: 18px;
+      }
+
+      /* Products */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .product-card {
+        background: var(--card);
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        display: grid;
+        gap: 10px;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 14px;
+      }
+
+      .product-name {
+        font-weight: 900;
+        font-size: 14px;
+      }
+
+      .add-btn {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        background: var(--soft);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .add-btn:hover {
+        filter: brightness(0.98);
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.8fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .about-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .about-card-title {
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+
+      .about-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .about-row:last-child {
+        border-bottom: none;
+      }
+
+      .about-row small {
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .contact-list {
+        margin-top: 10px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .contact-pill {
+        background: var(--soft);
+        border: 1px solid #eee;
+        border-radius: 14px;
+        padding: 12px 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        font-weight: 900;
+      }
+
+      .contact-pill a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 900;
+      }
+
+      /* Footer */
+      .footer {
+        background: #0b1220;
+        color: rgba(255, 255, 255, 0.88);
+        padding: 28px 0 14px;
+      }
+
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .footer-left .footer-brand {
+        font-weight: 900;
+        margin-bottom: 6px;
+        font-size: 18px;
+      }
+
+      .footer-left .footer-sub {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+      }
+
+      .footer-right {
+        display: grid;
+        gap: 16px;
+        justify-items: end;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .footer a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-weight: 900;
+      }
+
+      .footer a:hover {
+        color: #fff;
+      }
+
+      .footer-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        cursor: pointer;
+        padding: 14px 18px;
+        border-radius: 999px;
+        font-weight: 900;
+        background: #49d17b;
+        color: #082012;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        text-decoration: none;
+      }
+
+      .footer-divider {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        margin-top: 16px;
+        padding-top: 12px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 13px;
+      }
+
+      /* Floating WhatsApp (enquiries only) */
+      .floating-wa {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 220;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        background: #25d366;
+        color: #062113;
+        font-weight: 900;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      }
+
+      .floating-wa svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 300;
+        padding: 18px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal {
+        width: min(760px, 100%);
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        border: 1px solid #eee;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .modal-title {
+        font-weight: 900;
+        font-size: 16px;
+      }
+
+      .modal-close {
+        border: 0;
+        background: var(--soft);
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .modal-body {
+        padding: 14px 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .cart-empty {
+        color: var(--muted);
+        font-weight: 800;
+        padding: 10px 0;
+      }
+
+      .cart-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid #eee;
+        border-radius: 14px;
+        padding: 10px;
+        background: #fff;
+      }
+
+      .cart-item img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #f1f1f1;
+      }
+
+      .cart-item-name {
+        font-weight: 900;
+      }
+
+      .cart-item-meta {
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 13px;
+        margin-top: 2px;
+      }
+
+      .qty-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--soft);
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+      }
+
+      .qty-btn {
+        border: 0;
+        background: #fff;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .qty-num {
+        min-width: 18px;
+        text-align: center;
+        font-weight: 900;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        padding-top: 4px;
+      }
+
+      .btn-ghost {
+        background: var(--soft);
+        border: 1px solid #eee;
+        color: var(--text);
+        font-weight: 900;
+        padding: 12px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+
+      .btn-brand {
+        background: var(--brand);
+        border: 0;
+        color: #fff;
+        font-weight: 900;
+        padding: 12px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        top: 16px;
+        transform: translateX(-50%);
+        background: #111;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-weight: 900;
+        font-size: 13px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s, transform 0.2s;
+        z-index: 400;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(6px);
+      }
+
+      /* Scroll offset for sticky nav */
+      section[id] {
+        scroll-margin-top: calc(var(--nav-h) + 12px);
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .brand-name {
+          display: none;
+        }
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-text h1 {
+          font-size: 32px;
+        }
+        .footer-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .footer-right {
+          justify-items: start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="toast" id="toast"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="nav-bar">
+          <a class="brand" href="#home" aria-label="Home">
+            <!-- Put your logo file here: /images/caaveri-logo.png -->
+            <img
+              class="logo-img"
+              src="images/caaveri-logo.png"
+              alt="Caaveri Logo"
+            />
+            <div class="brand-name">Caaveri Wholesalers</div>
+          </a>
+
+          <nav class="nav-links" aria-label="Main Navigation">
+            <a class="nav-item" href="#home" data-section="home">Home</a>
+            <a class="nav-item" href="#products" data-section="products"
+              >Products</a
+            >
+            <a class="nav-item" href="#about" data-section="about">About Us</a>
+          </nav>
+
+          <div class="nav-actions">
+            <!-- WhatsApp top icon (enquiries) -->
+            <a
+              class="whatsapp-wrap"
+              id="topWhatsApp"
+              href="#"
+              aria-label="WhatsApp Enquiry"
+              title="WhatsApp Enquiry"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.52 3.48A11.83 11.83 0 0 0 12.01 0C5.4 0 .03 5.37.03 11.98c0 2.1.55 4.15 1.6 5.97L0 24l6.2-1.62a11.9 11.9 0 0 0 5.8 1.48h.01c6.61 0 11.98-5.37 11.99-11.98a11.9 11.9 0 0 0-3.48-8.4ZM12.01 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.68.97.98-3.59-.23-.37a9.83 9.83 0 0 1-1.5-5.24C2.18 6.48 6.52 2.14 12.01 2.14c2.1 0 4.08.82 5.56 2.3a7.82 7.82 0 0 1 2.3 5.56c0 5.49-4.36 9.8-9.86 9.8Zm5.73-7.38c-.31-.16-1.86-.92-2.15-1.02-.29-.11-.5-.16-.72.16-.21.31-.82 1.02-1 1.23-.19.21-.37.24-.68.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.72-1.73-.98-2.37-.26-.63-.52-.55-.72-.56h-.61c-.21 0-.55.08-.83.39-.29.31-1.09 1.07-1.09 2.61 0 1.54 1.12 3.02 1.28 3.23.16.21 2.2 3.35 5.33 4.69.74.32 1.32.51 1.78.65.75.24 1.43.2 1.97.12.6-.09 1.86-.76 2.12-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.6-.37Z"
+                />
+              </svg>
+              <span class="whatsapp-tooltip">+44 7534 773214</span>
+            </a>
+
+            <!-- Basket -->
+            <button class="basket-btn" id="basketBtn" aria-label="Basket">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2Zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2ZM7.2 14h9.9c.75 0 1.4-.41 1.73-1.03l3.4-6.49A1 1 0 0 0 21.35 5H6.21L5.27 3H2v2h2l3.6 7.59-1.35 2.44C5.52 16.37 6.48 18 8 18h12v-2H8l1.2-2Z"
+                />
+              </svg>
+              <span class="basket-badge" id="basketCount">0</span>
+            </button>
+
+            <!-- Login/Register (under construction popups) -->
+            <button class="nav-btn" id="loginBtn" type="button">Login</button>
+            <button
+              class="nav-btn nav-btn-primary"
+              id="registerBtn"
+              type="button"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>South Indian staples for homes and shops</h1>
+          <p>
+            Oils, rice, millets, rava, and whole spices. Imported and supplied
+            in the UK.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn-primary" href="#products">View Products</a>
+            <a class="btn-secondary" href="#about">About Us</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust-pill">Imported from India</div>
+            <div class="trust-pill">Bulk supply</div>
+            <div class="trust-pill">Fast enquiries on WhatsApp</div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Featured</div>
+          <div class="hero-feature-grid">
+            <div class="mini-card">
+              <img src="images/SESAME OIL.jpeg" alt="Sesame Oil" />
+              <div>Sesame Oil</div>
+            </div>
+            <div class="mini-card">
+              <img
+                src="images/MAPILLAI SAMBA RICE.jpeg"
+                alt="Mapillai Samba Rice"
+              />
+              <div>Mapillai Samba Rice</div>
+            </div>
+            <div class="mini-card">
+              <img src="images/IDLY RAVA.jpeg" alt="Idly Rava" />
+              <div>Idly Rava</div>
+            </div>
+            <div class="mini-card">
+              <img src="images/TURMERIC FINGER.jpeg" alt="Turmeric Finger" />
+              <div>Turmeric</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Products</h2>
+          <p>
+            Add items to basket, then tap the basket to message us on WhatsApp
+            for availability and pricing.
+          </p>
+        </div>
+
+        <h3 class="category-title">Cooking Oils</h3>
+        <div class="product-grid">
+          <div
+            class="product-card"
+            data-id="sesame-oil"
+            data-name="Sesame Oil"
+            data-img="images/SESAME OIL.jpeg"
+          >
+            <img src="images/SESAME OIL.jpeg" alt="Sesame Oil" />
+            <div class="product-name">Sesame Oil</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="groundnut-oil"
+            data-name="Groundnut Oil"
+            data-img="images/Groundnut Oil.jpeg"
+          >
+            <img src="images/Groundnut Oil.jpeg" alt="Groundnut Oil" />
+            <div class="product-name">Groundnut Oil</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="deepam-oil"
+            data-name="Deepam Oil"
+            data-img="images/Deepam Oil.jpeg"
+          >
+            <img src="images/Deepam Oil.jpeg" alt="Deepam Oil" />
+            <div class="product-name">Deepam Oil</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+        </div>
+
+        <h3 class="category-title">Rice Varieties</h3>
+        <div class="product-grid">
+          <div
+            class="product-card"
+            data-id="mapillai-samba-rice"
+            data-name="Mapillai Samba Rice"
+            data-img="images/MAPILLAI SAMBA RICE.jpeg"
+          >
+            <img
+              src="images/MAPILLAI SAMBA RICE.jpeg"
+              alt="Mapillai Samba Rice"
+            />
+            <div class="product-name">Mapillai Samba Rice</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="poongar-rice"
+            data-name="Poongar Rice"
+            data-img="images/POONGAR RICE.jpeg"
+          >
+            <img src="images/POONGAR RICE.jpeg" alt="Poongar Rice" />
+            <div class="product-name">Poongar Rice</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="karunguruvai-rice"
+            data-name="Karunguruvai Rice"
+            data-img="images/KARUNGURUVAI RICE.jpeg"
+          >
+            <img src="images/KARUNGURUVAI RICE.jpeg" alt="Karunguruvai Rice" />
+            <div class="product-name">Karunguruvai Rice</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="karupukavuni-rice"
+            data-name="Karupukavuni Rice"
+            data-img="images/KARUPUKAVUNI RICE.jpeg"
+          >
+            <img src="images/KARUPUKAVUNI RICE.jpeg" alt="Karupukavuni Rice" />
+            <div class="product-name">Karupukavuni Rice</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+        </div>
+
+        <h3 class="category-title">Millet Grains</h3>
+        <div class="product-grid">
+          <div
+            class="product-card"
+            data-id="pearl-millet"
+            data-name="Pearl Millet"
+            data-img="images/PEARL MILLET.jpeg"
+          >
+            <img src="images/PEARL MILLET.jpeg" alt="Pearl Millet" />
+            <div class="product-name">Pearl Millet</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="little-millet"
+            data-name="Little Millet"
+            data-img="images/LITTLE MILLET.jpeg"
+          >
+            <img src="images/LITTLE MILLET.jpeg" alt="Little Millet" />
+            <div class="product-name">Little Millet</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="kodo-millet"
+            data-name="Kodo Millet"
+            data-img="images/KODO MILLET.jpeg"
+          >
+            <img src="images/KODO MILLET.jpeg" alt="Kodo Millet" />
+            <div class="product-name">Kodo Millet</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="banyard-millet"
+            data-name="Banyard Millet"
+            data-img="images/BANYARD MILLET.jpeg"
+          >
+            <img src="images/BANYARD MILLET.jpeg" alt="Banyard Millet" />
+            <div class="product-name">Banyard Millet</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="finger-millet"
+            data-name="Finger Millet"
+            data-img="images/FINGER MILLET.jpeg"
+          >
+            <img src="images/FINGER MILLET.jpeg" alt="Finger Millet" />
+            <div class="product-name">Finger Millet</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="foxtail-millet"
+            data-name="Foxtail Millet"
+            data-img="images/FOXTAIL MILLET.jpeg"
+          >
+            <img src="images/FOXTAIL MILLET.jpeg" alt="Foxtail Millet" />
+            <div class="product-name">Foxtail Millet</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+        </div>
+
+        <h3 class="category-title">Rava and Flour</h3>
+        <div class="product-grid">
+          <div
+            class="product-card"
+            data-id="idly-rava"
+            data-name="Idly Rava"
+            data-img="images/IDLY RAVA.jpeg"
+          >
+            <img src="images/IDLY RAVA.jpeg" alt="Idly Rava" />
+            <div class="product-name">Idly Rava</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="upma-rava"
+            data-name="Upma Rava"
+            data-img="images/UPMA RAVA.jpeg"
+          >
+            <img src="images/UPMA RAVA.jpeg" alt="Upma Rava" />
+            <div class="product-name">Upma Rava</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="roasted-sooji"
+            data-name="Roasted Sooji"
+            data-img="images/ROASTED SOOJI.jpeg"
+          >
+            <img src="images/ROASTED SOOJI.jpeg" alt="Roasted Sooji" />
+            <div class="product-name">Roasted Sooji</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="ragi-flour"
+            data-name="Ragi Flour"
+            data-img="images/RAGI FLOUR.jpeg"
+          >
+            <img src="images/RAGI FLOUR.jpeg" alt="Ragi Flour" />
+            <div class="product-name">Ragi Flour</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="sorghum-flakes"
+            data-name="Sorghum Flakes"
+            data-img="images/SORGHUM FLAKES.jpeg"
+          >
+            <img src="images/SORGHUM FLAKES.jpeg" alt="Sorghum Flakes" />
+            <div class="product-name">Sorghum Flakes</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+        </div>
+
+        <h3 class="category-title">Spices and Seeds</h3>
+        <div class="product-grid">
+          <div
+            class="product-card"
+            data-id="turmeric-finger"
+            data-name="Turmeric Finger"
+            data-img="images/TURMERIC FINGER.jpeg"
+          >
+            <img src="images/TURMERIC FINGER.jpeg" alt="Turmeric Finger" />
+            <div class="product-name">Turmeric Finger</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="coriander"
+            data-name="Coriander"
+            data-img="images/CORIANDER.jpeg"
+          >
+            <img src="images/CORIANDER.jpeg" alt="Coriander" />
+            <div class="product-name">Coriander</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="cumin"
+            data-name="Cumin"
+            data-img="images/CUMIN.jpeg"
+          >
+            <img src="images/CUMIN.jpeg" alt="Cumin" />
+            <div class="product-name">Cumin</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="fennel"
+            data-name="Fennel"
+            data-img="images/FENNEL.jpeg"
+          >
+            <img src="images/FENNEL.jpeg" alt="Fennel" />
+            <div class="product-name">Fennel</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+        </div>
+
+        <h3 class="category-title">Other</h3>
+        <div class="product-grid">
+          <div
+            class="product-card"
+            data-id="orange-candy"
+            data-name="Orange Candy"
+            data-img="images/ORANGE CANDY.jpeg"
+          >
+            <img src="images/ORANGE CANDY.jpeg" alt="Orange Candy" />
+            <div class="product-name">Orange Candy</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="imamam"
+            data-name="Imamam"
+            data-img="images/IMAMAM.jpeg"
+          >
+            <img src="images/IMAYAM.jpeg" alt="Imayam" />
+            <div class="product-name">Imayam</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+
+          <div
+            class="product-card"
+            data-id="horse-gram"
+            data-name="Horse Gram"
+            data-img="images/HORSE GRAM.jpeg"
+          >
+            <img src="images/HORSE GRAM.jpeg" alt="Horse Gram" />
+            <div class="product-name">Horse Gram</div>
+            <button class="add-btn" type="button">Add to Basket</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>About Us</h2>
+          <p>Imported groceries from India. Wholesale supply across the UK.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-card-title">What you can order</div>
+
+            <div class="about-row">
+              <small>Range</small>
+              <div>Rice, oils, millets, rava, spices</div>
+            </div>
+
+            <div class="about-row">
+              <small>Ordering</small>
+              <div>Basket → WhatsApp message</div>
+            </div>
+
+            <div class="about-row">
+              <small>Bulk</small>
+              <div>Home and business supply</div>
+            </div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-card-title">Enquiry phone numbers</div>
+
+            <div class="contact-list">
+              <div class="contact-pill">
+                <span>Office</span>
+                <a href="tel:02088056222">02088056222</a>
+              </div>
+              <div class="contact-pill">
+                <span>Mobile</span>
+                <a href="tel:07481747337">07481747337</a>
+              </div>
+              <div class="contact-pill">
+                <span>Mobile</span>
+                <a href="tel:07534773214">07534773214</a>
+              </div>
+              <div class="contact-pill">
+                <span>Mobile</span>
+                <a href="tel:07741021107">07741021107</a>
+              </div>
+            </div>
+
+            <div style="height: 12px"></div>
+
+            <button class="btn-primary" id="aboutWhatsAppBtn" type="button">
+              Message on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer (like your screenshot) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-left">
+            <div class="footer-brand">Caaveri Wholesalers</div>
+            <div class="footer-sub">
+              Wholesale South Indian groceries in the UK.
+            </div>
+          </div>
+
+          <div class="footer-right">
+            <div class="footer-links">
+              <a href="#home">Home</a>
+              <a href="#products">Products</a>
+              <a href="#about">About Us</a>
+            </div>
+
+            <a class="footer-cta" id="footerWhatsAppBtn" href="#">
+              Message us on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-divider">
+          © <span id="year"></span> Caaveri Wholesalers. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp enquiry button (not basket orders) -->
+    <a
+      class="floating-wa"
+      id="floatingEnquiryBtn"
+      href="#"
+      aria-label="WhatsApp Enquiry"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M20.52 3.48A11.83 11.83 0 0 0 12.01 0C5.4 0 .03 5.37.03 11.98c0 2.1.55 4.15 1.6 5.97L0 24l6.2-1.62a11.9 11.9 0 0 0 5.8 1.48h.01c6.61 0 11.98-5.37 11.99-11.98a11.9 11.9 0 0 0-3.48-8.4ZM12.01 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.68.97.98-3.59-.23-.37a9.83 9.83 0 0 1-1.5-5.24C2.18 6.48 6.52 2.14 12.01 2.14c2.1 0 4.08.82 5.56 2.3a7.82 7.82 0 0 1 2.3 5.56c0 5.49-4.36 9.8-9.86 9.8Zm5.73-7.38c-.31-.16-1.86-.92-2.15-1.02-.29-.11-.5-.16-.72.16-.21.31-.82 1.02-1 1.23-.19.21-.37.24-.68.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.11-.21.05-.39-.03-.55-.08-.16-.72-1.73-.98-2.37-.26-.63-.52-.55-.72-.56h-.61c-.21 0-.55.08-.83.39-.29.31-1.09 1.07-1.09 2.61 0 1.54 1.12 3.02 1.28 3.23.16.21 2.2 3.35 5.33 4.69.74.32 1.32.51 1.78.65.75.24 1.43.2 1.97.12.6-.09 1.86-.76 2.12-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.6-.37Z"
+        />
+      </svg>
+      Enquiry
+    </a>
+
+    <!-- Basket Modal -->
+    <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Basket">
+        <div class="modal-head">
+          <div class="modal-title">Your Basket</div>
+          <button class="modal-close" id="closeCart" type="button">X</button>
+        </div>
+
+        <div class="modal-body">
+          <div id="cartContent"></div>
+
+          <div class="modal-actions">
+            <button class="btn-ghost" id="clearCart" type="button">
+              Clear
+            </button>
+            <button class="btn-brand" id="orderWhatsApp" type="button">
+              Order via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =====================
+      // SETTINGS
+      // =====================
+      const WHATSAPP_NUMBER = '447534773214'; // your requested number
+
+      // =====================
+      // HELPERS
+      // =====================
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      function showToast(msg) {
+        const t = $('#toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1600);
+      }
+
+      function encodeWA(text) {
+        return (
+          'https://wa.me/' +
+          WHATSAPP_NUMBER +
+          '?text=' +
+          encodeURIComponent(text)
+        );
+      }
+
+      function openModal() {
+        const m = $('#cartModal');
+        m.classList.add('open');
+        m.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        const m = $('#cartModal');
+        m.classList.remove('open');
+        m.setAttribute('aria-hidden', 'true');
+      }
+
+      // =====================
+      // CART (localStorage)
+      // =====================
+      const CART_KEY = 'caaveri_cart_v1';
+
+      function loadCart() {
+        try {
+          return JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+        } catch {
+          return {};
+        }
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      }
+
+      function cartCount(cart) {
+        return Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+      }
+
+      function updateBasketBadge() {
+        const cart = loadCart();
+        $('#basketCount').textContent = cartCount(cart);
+      }
+
+      function addToCart(product) {
+        const cart = loadCart();
+        if (!cart[product.id]) {
+          cart[product.id] = { ...product, qty: 0 };
+        }
+        cart[product.id].qty += 1;
+        saveCart(cart);
+        updateBasketBadge();
+        showToast('Added to basket');
+      }
+
+      function setQty(id, nextQty) {
+        const cart = loadCart();
+        if (!cart[id]) return;
+        if (nextQty <= 0) {
+          delete cart[id];
+        } else {
+          cart[id].qty = nextQty;
+        }
+        saveCart(cart);
+        updateBasketBadge();
+        renderCartModal();
+      }
+
+      function clearCart() {
+        saveCart({});
+        updateBasketBadge();
+        renderCartModal();
+        showToast('Basket cleared');
+      }
+
+      // =====================
+      // RENDER CART MODAL
+      // =====================
+      function renderCartModal() {
+        const cart = loadCart();
+        const items = Object.values(cart);
+        const root = $('#cartContent');
+
+        if (items.length === 0) {
+          root.innerHTML =
+            '<div class="cart-empty">Your basket is empty.</div>';
+          return;
+        }
+
+        const html = [
+          '<div class="cart-list">',
+          ...items.map((it) => {
+            return `
+              <div class="cart-item">
+                <img src="${it.img}" alt="${it.name}" />
+                <div>
+                  <div class="cart-item-name">${it.name}</div>
+                  <div class="cart-item-meta">Quantity: ${it.qty}</div>
+                </div>
+                <div class="qty-controls" aria-label="Quantity controls">
+                  <button class="qty-btn" type="button" data-act="dec" data-id="${it.id}">-</button>
+                  <div class="qty-num">${it.qty}</div>
+                  <button class="qty-btn" type="button" data-act="inc" data-id="${it.id}">+</button>
+                </div>
+              </div>
+            `;
+          }),
+          '</div>',
+        ].join('');
+
+        root.innerHTML = html;
+
+        $$('#cartContent .qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const act = btn.getAttribute('data-act');
+            const cartNow = loadCart();
+            const qty = cartNow[id] ? cartNow[id].qty : 0;
+            if (act === 'inc') setQty(id, qty + 1);
+            if (act === 'dec') setQty(id, qty - 1);
+          });
+        });
+      }
+
+      // =====================
+      // WHATSAPP FLOWS
+      // =====================
+      function openEnquiryWhatsApp() {
+        const text =
+          'Hi Caaveri Wholesalers, I have an enquiry. Please share availability and pricing.';
+        window.open(encodeWA(text), '_blank');
+      }
+
+      function openOrderWhatsAppFromCart() {
+        const cart = loadCart();
+        const items = Object.values(cart);
+
+        if (items.length === 0) {
+          showToast('Basket is empty');
+          return;
+        }
+
+        const lines = items.map((it) => `- ${it.name} x ${it.qty}`).join('\n');
+        const msg =
+          'Hi Caaveri Wholesalers,\n\nPlease confirm availability and pricing for:\n' +
+          lines +
+          '\n\nThank you.';
+        window.open(encodeWA(msg), '_blank');
+      }
+
+      // =====================
+      // NAV ACTIVE HIGHLIGHT
+      // =====================
+      function setupActiveNav() {
+        const sections = ['home', 'products', 'about'].map((id) => $('#' + id));
+        const navItems = $$('.nav-item');
+
+        const setActive = (id) => {
+          navItems.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('data-section') === id);
+          });
+        };
+
+        const obs = new IntersectionObserver(
+          (entries) => {
+            const vis = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (vis && vis.target && vis.target.id) setActive(vis.target.id);
+          },
+          { root: null, threshold: [0.2, 0.35, 0.5, 0.65] }
+        );
+
+        sections.forEach((s) => s && obs.observe(s));
+        setActive('home');
+      }
+
+      // =====================
+      // INIT
+      // =====================
+      document.addEventListener('DOMContentLoaded', () => {
+        $('#year').textContent = new Date().getFullYear();
+
+        // Add-to-basket buttons
+        $$('.product-card').forEach((card) => {
+          const btn = card.querySelector('.add-btn');
+          btn.addEventListener('click', () => {
+            const product = {
+              id: card.getAttribute('data-id'),
+              name: card.getAttribute('data-name'),
+              img: card.getAttribute('data-img'),
+            };
+            addToCart(product);
+          });
+        });
+
+        // Basket modal open
+        $('#basketBtn').addEventListener('click', () => {
+          renderCartModal();
+          openModal();
+        });
+
+        // Modal close
+        $('#closeCart').addEventListener('click', closeModal);
+        $('#cartModal').addEventListener('click', (e) => {
+          if (e.target === $('#cartModal')) closeModal();
+        });
+
+        // Clear / Order
+        $('#clearCart').addEventListener('click', clearCart);
+        $('#orderWhatsApp').addEventListener(
+          'click',
+          openOrderWhatsAppFromCart
+        );
+
+        // Login/Register under construction
+        const underConstruction = () => showToast('Under construction');
+        $('#loginBtn').addEventListener('click', underConstruction);
+        $('#registerBtn').addEventListener('click', underConstruction);
+
+        // WhatsApp enquiry buttons
+        $('#topWhatsApp').addEventListener('click', (e) => {
+          e.preventDefault();
+          openEnquiryWhatsApp();
+        });
+        $('#floatingEnquiryBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          openEnquiryWhatsApp();
+        });
+        $('#aboutWhatsAppBtn').addEventListener('click', openEnquiryWhatsApp);
+        $('#footerWhatsAppBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          openEnquiryWhatsApp();
+        });
+
+        // Initial basket badge
+        updateBasketBadge();
+
+        // Active nav highlight
+        setupActiveNav();
+      });
+    </script>
+  </body>
+</html>
